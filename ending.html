@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forever & Always</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Sacramento&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    /* Page Load Fade-in Animation */
+body {
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+  background: linear-gradient(135deg, #ffe4f3, #ffeef7);
+  min-height: 100vh;
+  margin: 0;
+  transition: background 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffeef4, #ffe0f0);
+      font-family: 'Indie Flower', cursive;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Heading */
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 3rem;
+      color: #ff69b4;
+      margin-bottom: 20px;
+    }
+
+    /* Thank-you text */
+    p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 20px auto;
+      color: #333;
+    }
+
+    /* Highlight line */
+    .love-line {
+      font-size: 1.8rem;
+      color: #ff4fa3;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    /* Signature */
+    .signature {
+      font-family: 'Sacramento', cursive;
+      font-size: 2rem;
+      margin-top: 20px;
+      color: #ff69b4;
+    }
+
+    /* Buttons */
+    .btn-container {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-cute {
+      background-color: #ff8dc7;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-cute:hover {
+      background-color: #ff69b4;
+      transform: scale(1.1);
+    }
+
+    /* Floating Hearts */
+    .floating {
+      position: absolute;
+      color: #ffb6c1;
+      font-size: 1.5rem;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+
+    /* Music Button */
+    #music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff9ecd;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 10;
+    }
+    #music-btn:hover {
+      background: #ff69b4;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Heading -->
+  <h1><i class="fas fa-heart"></i> Forever & Always</h1>
+
+  <!-- Thank You Text -->
+  <p>
+    Dear Didi,  
+    Thank you for being the light in my life.  
+    I made this for you with all my love, as a little reminder of how much you mean to me.  
+  </p>
+  <p>
+    Every memory, every laugh, every moment we’ve shared is precious.  
+    Although aap jse bhi ho (daat te ho , kaam karvate ho still) you’re the best sister in the world.  
+  </p>
+
+  <!-- Highlight Line -->
+  <div class="love-line">I love you more than words can say… 💖</div>
+
+  <!-- Signature -->
+  <div class="signature">Your Lil Brother,<br> Dron</div>
+
+  <!-- Buttons -->
+  <div class="btn-container">
+    <a href="index.html" class="btn-cute"><i class="fas fa-home"></i> Home</a>
+
+  </div>
+
+  <!-- Music Toggle -->
+  <button id="music-btn"><i class="fas fa-music"></i></button>
+  <audio id="bg-music" loop>
+    <source src="music/Tenu Sang Rakhna Jigra 320 Kbps.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Floating hearts
+    function createHeart() {
+      const heart = $('<i class="fas fa-heart floating"></i>');
+      heart.css({
+        left: Math.random() * window.innerWidth + 'px',
+        fontSize: (Math.random() * 20 + 15) + 'px',
+        animationDuration: (Math.random() * 4 + 4) + 's'
+      });
+      $('body').append(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 400);
+
+    // Music Autoplay + Toggle
+    const music = document.getElementById("bg-music");
+    music.volume = 0.4;
+    const playMusic = () => { music.play().catch(()=>{}); };
+    window.addEventListener("load", playMusic);
+    document.body.addEventListener("click", playMusic, { once: true });
+
+    const btn = document.getElementById("music-btn");
+    let isPlaying = true;
+    btn.addEventListener("click", () => {
+      if (isPlaying) {
+        music.pause();
+        btn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+      } else {
+        music.play();
+        btn.innerHTML = '<i class="fas fa-music"></i>';
+      }
+      isPlaying = !isPlaying;
+    });
+  </script>
+<style>
+  .heart {
+    position: fixed;
+    color: #ffb6c1;
+    font-size: 1.5rem;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(1); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+  }
+</style>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "&#10084;"; // Heart character
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 400);
+</script>
+</body>
+</html>

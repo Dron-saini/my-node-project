@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Message to You 💌</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: #4b2e2e;
+      position: relative;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Falling hearts */
+    .heart {
+  position: fixed;
+  top: 0;
+  font-size: 24px;
+  animation: fallDown 6s linear infinite;
+  z-index: 0;
+}
+@keyframes fallDown {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+
+
+    /* Typewriter text styling */
+    .typewriter {
+      font-size: 1.4rem;
+      line-height: 2rem;
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-pink {
+      background-color: #ff4f81;
+      color: #fff;
+      border-radius: 50px;
+      padding: 8px 20px;
+      transition: 0.3s;
+      z-index: 2;
+      position: relative;
+    }
+
+    .btn-pink:hover {
+      background-color: #e63a6e;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container d-flex flex-column justify-content-center align-items-center h-100">
+    <div class="typewriter" id="messageBox"></div>
+    <div class="mt-4">
+      <a href="surprise.html" class="btn btn-pink">Next ➡</a>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    // Falling hearts
+    // Falling hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+  heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => { heart.remove(); }, 7000);
+}
+setInterval(createHeart, 300);
+
+
+    // Typewriter effect
+    const message = `Hey sis ❤️❤️\n\n I can’t even express how much I love, respect, and admire you. You are the best sister, the best doctor, and also the prettiest one — the strongest too… and yes, the laziest as well! Even though you irritate me a lot, it’s okay — I forgive you for that. Thank you for always guiding me and inspiring me to be a better person.
+I love you, Didi. ❤️`;
+    let index = 0;
+    function typeWriter() {
+      if (index < message.length) {
+        const char = message.charAt(index);
+        document.getElementById("messageBox").innerHTML += char === "\n" ? "<br/>" : char;
+        index++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    typeWriter();
+  </script>
+</body>
+</html>
